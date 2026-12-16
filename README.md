@@ -27,9 +27,28 @@ No installs needed, it only uses the Python standard library.
 - requests, certifi, urllib3, idna and charset-normalizer are pulled in by two different direct dependencies (requests and PyGithub). Small, but it's the "shared weak points" idea
 - 0 known OSV advisories at the versions resolved
 
+## Step 2: what is really installed (Syft SBOM)
+
+The first step only saw what pyproject.toml declares, at the latest versions. So I scanned my real OsdagBridge environment (the conda env I use for my FOSSEE task) with Syft, and checked the installed versions against OSV with `sbom_check.py`.
+
+```
+syft dir:<path to the env> -o cyclonedx-json=results/osdagbridge-env-sbom.cdx.json
+python3 sbom_check.py results/osdagbridge-env-sbom.cdx.json
+```
+
+What it found (Dec 17, 2026, full output in `results/sbom-check.md`):
+
+- the real environment has 103 Python packages, not 17
+- 16 of the 17 deps.dev packages are installed (pyqt5-qt5 isn't, conda ships Qt differently)
+- 8 of those 16 are older than the versions deps.dev assumed
+- 2 installed packages have known OSV advisories: lxml 4.9.1 and tornado 6.6. Neither is in the deps.dev tree, so step 1 missed both
+
+So looking only at declared dependencies hides most of the real risk.
+
 ## What this doesn't cover (yet)
 
-- it uses the latest version of each package, not what's really installed on an Osdag machine. A Syft SBOM of a real Osdag install would fix that, and older versions might have advisories
+- step 2 scans my OsdagBridge environment, not a clean install of the main Osdag app
+- I haven't loaded the data into GUAC yet
 - anything Osdag installs only through conda isn't in `pyproject.toml`, so it isn't counted
 - deps.dev had no dependency graph for PyYaml 6.0.5, so it's counted alone
 - "below 5/10" is my own threshold. The BEAR project lists thresholds as an open question
