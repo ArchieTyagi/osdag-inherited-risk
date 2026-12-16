@@ -1,0 +1,18 @@
+package,version,direct,pulled_in_by,repo,scorecard,advisories,weak_checks
+numpy,2.5.5,True,numpy,github.com/numpy/numpy,7.6,0,CII-Best-Practices Signed-Releases Branch-Protection Pinned-Dependencies
+pygithub,2.11.0,True,PyGithub,github.com/pygithub/pygithub,5.9,0,CII-Best-Practices Token-Permissions Security-Policy Fuzzing Pinned-Dependencies
+pylatex,1.4.2,True,pylatex,github.com/JelteF/PyLaTeX,3.3,0,Code-Review Token-Permissions Maintained CII-Best-Practices Pinned-Dependencies Security-Policy Fuzzing SAST
+pyqt5,5.15.11,True,PyQt5,,,0,
+PyYaml,6.0.5,True,PyYaml,github.com/yaml/pyyaml,4.8,0,Maintained Code-Review Token-Permissions CII-Best-Practices Pinned-Dependencies SAST
+requests,2.34.2,True,PyGithub requests,github.com/psf/requests,8.2,0,CII-Best-Practices Signed-Releases
+certifi,2026.11.20,False,PyGithub requests,github.com/certifi/python-certifi,6.3,0,Code-Review CII-Best-Practices Fuzzing Branch-Protection SAST
+cffi,2.1.1,False,PyGithub,github.com/python-cffi/cffi,5.1,0,Token-Permissions CII-Best-Practices Pinned-Dependencies Security-Policy Fuzzing SAST
+charset-normalizer,3.5.3,False,PyGithub requests,github.com/jawah/charset_normalizer,,0,
+cryptography,51.0.1,False,PyGithub,github.com/pyca/cryptography,8.3,0,CII-Best-Practices SAST
+idna,3.22.0,False,PyGithub requests,github.com/kjd/idna,8.5,0,Code-Review CII-Best-Practices
+pycparser,3.12.0,False,PyGithub,github.com/eliben/pycparser,5.9,0,Code-Review Pinned-Dependencies CII-Best-Practices Branch-Protection SAST
+pyjwt,2.15.1,False,PyGithub,github.com/jpadilla/pyjwt,6.9,0,Code-Review Maintained Pinned-Dependencies CII-Best-Practices
+pynacl,1.6.2,False,PyGithub,github.com/pyca/pynacl,7.4,0,CII-Best-Practices Security-Policy Pinned-Dependencies SAST
+pyqt5-qt5,5.15.19,False,PyQt5,,,0,
+pyqt5-sip,12.20.1,False,PyQt5,github.com/Python-SIP/sip,,0,
+urllib3,2.8.0,False,PyGithub requests,github.com/urllib3/urllib3,8.6,0,Signed-Releases
